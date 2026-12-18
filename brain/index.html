@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>콩콩 두뇌 체조 — 오늘의 5분 두뇌 놀이터</title>
+<meta name="description" content="어르신도 아이도 함께 즐기는 귀여운 두뇌 체조 4종 — 같은 그림 짝 맞추기, 숫자 톡톡, 색깔 맞히기, 거스름돈 계산. 매일 5분, 출석 도장·연속 출석·완료 카드로 두뇌를 콩콩 깨워요!">
+<meta name="keywords" content="두뇌 체조, 치매 예방, 뇌 트레이닝, 두뇌 게임, 기억력 게임, 스트룹 검사, 거스름돈 계산, 어르신 게임, 아이 두뇌 게임">
+<meta name="author" content="콩콩 두뇌 체조">
+<meta name="theme-color" content="#FFE3CF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://son-1980.github.io/test/brain/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="콩콩 두뇌 체조">
+<meta property="og:title" content="콩콩 두뇌 체조 — 오늘의 5분 두뇌 놀이터">
+<meta property="og:description" content="어르신도 아이도 함께하는 귀여운 두뇌 게임 4종. 매일 5분, 출석 도장과 연속 출석으로 두뇌를 콩콩 깨워요!">
+<meta property="og:url" content="https://son-1980.github.io/test/brain/">
+<meta property="og:image" content="https://son-1980.github.io/test/brain/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="콩콩 두뇌 체조 — 오늘의 5분 두뇌 놀이터">
+<meta name="twitter:description" content="어르신도 아이도 함께하는 귀여운 두뇌 게임 4종. 매일 5분, 두뇌를 콩콩 깨워요!">
+<meta name="twitter:image" content="https://son-1980.github.io/test/brain/assets/img/og-image.png">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/img/favicon-32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="assets/img/favicon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="콩콩 두뇌">
+
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- 오류 수집 · PWA 설치 프롬프트(beforeinstallprompt)는 가장 먼저 잡아 둡니다 -->
+<script>
+  window.__brainErrors = [];
+  window.addEventListener("error", function (e) { window.__brainErrors.push(String((e && e.message) || e)); });
+  window.addEventListener("unhandledrejection", function (e) { window.__brainErrors.push("rejection: " + ((e && e.reason && e.reason.message) || (e && e.reason) || "")); });
+  window.__brainInstallPrompt = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    window.__brainInstallPrompt = e;
+    window.dispatchEvent(new Event("brain-install-available"));
+  });
+  window.addEventListener("appinstalled", function () {
+    window.__brainInstalled = true;
+    window.__brainInstallPrompt = null;
+    window.dispatchEvent(new Event("brain-installed"));
+  });
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "콩콩 두뇌 체조",
+  "alternateName": "콩콩 두뇌 체조 — 오늘의 5분 두뇌 놀이터",
+  "url": "https://son-1980.github.io/test/brain/",
+  "description": "어르신도 아이도 함께 즐기는 귀여운 두뇌 게임 4종 — 같은 그림 짝 맞추기, 숫자 톡톡 순서 누르기, 알록달록 색깔 맞히기, 시장놀이 거스름돈 계산. 매일 5분 출석 도장과 연속 출석, 완료 카드 저장.",
+  "inLanguage": "ko",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "자바스크립트가 켜진 최신 웹 브라우저",
+  "image": "https://son-1980.github.io/test/brain/assets/img/og-image.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar" id="topbar"></header>
+  <main class="view" id="view" tabindex="-1"></main>
+</div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<div id="modalRoot"></div>
+<noscript>
+  <p style="padding:24px;text-align:center;font-size:18px">콩콩 두뇌 체조는 자바스크립트가 켜져 있어야 동작해요. 브라우저 설정에서 자바스크립트를 켜 주세요.</p>
+</noscript>
+
+<script src="js/config.js"></script>
+<script src="data/lang-ko.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/games.js"></script>
+<script src="js/card.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

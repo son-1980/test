@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "콩콩 두뇌 체조 — 오늘의 5분 두뇌 놀이터",
+  "short_name": "콩콩 두뇌",
+  "description": "어르신도 아이도 함께하는 귀여운 두뇌 게임 4종. 매일 5분, 출석 도장과 연속 출석으로 두뇌를 콩콩 깨워요!",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF7EA",
+  "theme_color": "#FFE3CF",
+  "categories": ["games", "health", "education"],
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
