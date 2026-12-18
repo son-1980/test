@@ -22,5 +22,9 @@ window.NYANG_CONFIG = {
 
   // 공유 링크·카드 하단 주소에 쓰입니다. 비워 두면 지금 접속한 주소를 자동으로 사용해요.
   // (개인 도메인을 연결한 뒤에는 "https://내도메인.com/" 처럼 적어 주면 더 깔끔합니다.)
-  SITE_URL: ""
+  SITE_URL: "",
+
+  // 결과 화면 아래 '대운철학관' 연결 카드 버튼이 이동할 주소 (카드 문구는 data/lang-ko.js 의 daewoon).
+  // 빈 문자열로 두면 카드가 화면에 나오지 않아요.
+  DAEWOON_URL: "https://son-1980.github.io/daewoon/"
 };

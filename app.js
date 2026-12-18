@@ -1083,6 +1083,21 @@
   }
 
   /* =======================================================================
+     DAEWOON LINK CARD (결과 화면 아래 대운철학관 연결 카드)
+     · 문구는 언어팩(T.daewoon), 링크는 config.js(CFG.DAEWOON_URL)에서 읽어요.
+     · 둘 중 하나라도 비어 있으면 카드를 조용히 숨겨요.
+     ======================================================================= */
+  function initDaewoonCard() {
+    var card = $("#daewoonCard");
+    if (!card) return;
+    var url = String(CFG.DAEWOON_URL || "").trim();
+    if (!T.daewoon || !/^https?:\/\//i.test(url)) { card.hidden = true; return; }
+    var cta = $("#daewoonCta");
+    if (cta) cta.setAttribute("href", url);
+    card.hidden = false;
+  }
+
+  /* =======================================================================
      I18N STATIC TEXT
      ======================================================================= */
   function applyI18n() {
@@ -1176,6 +1191,7 @@
     bindEvents();
     renderZodiacToday();
     initAds();
+    initDaewoonCard();
     preloadImages();
     document.documentElement.classList.add("nyang-ready");
   }

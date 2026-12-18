@@ -186,6 +186,18 @@
       <button id="againBtn" class="btn btn-again" type="button" data-i18n="ui.againBtn">다른 소원으로 다시 뽑기</button>
     </div>
 
+    <!-- 대운철학관 연결 카드: 문구는 data/lang-ko.js(daewoon), 링크 주소는 config.js(DAEWOON_URL)에서 관리해요 -->
+    <aside class="daewoon-card" id="daewoonCard" aria-labelledby="daewoonTitle" hidden>
+      <span class="dw-kicker" data-i18n="daewoon.kicker">대운철학관 · 사주·타로</span>
+      <p class="dw-title" id="daewoonTitle" data-i18n="daewoon.title">오늘의 작은 행운 부적, 마음에 드셨나요? 🐾</p>
+      <p class="dw-desc" data-i18n="daewoon.desc">내 2027년 진짜 재물운과 사주가 궁금하다면</p>
+      <p class="dw-body" data-i18n="daewoon.body">태어난 생년월일 여덟 글자로 풀어 낸 25쪽 2027 신년운세 리포트와 1:1 비대면 사주·타로 상담이 준비되어 있어요.</p>
+      <a class="dw-cta" id="daewoonCta" href="https://son-1980.github.io/daewoon/" target="_blank" rel="noopener">
+        <span data-i18n="daewoon.cta">🔮 대운철학관 사주 리포트 보러가기</span>
+      </a>
+      <p class="dw-note" data-i18n="daewoon.note">새 창에서 열려요</p>
+    </aside>
+
     <!-- 광고 자리 (결과 하단): config.js에 ADSENSE_SLOT_BOTTOM을 넣으면 켜져요 -->
     <div class="ad-wrap" data-ad-pos="bottom" hidden>
       <span class="ad-label" data-i18n="ui.adLabel">광고</span>

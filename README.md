@@ -25,6 +25,7 @@
 | 📖 콘텐츠 | 사용법 & FAQ, 서비스 소개, 개인정보처리방침, 이용약관, 냥도사 이야기방(읽을거리 4편) |
 | 📢 애드센스 슬롯 | `config.js`의 `ADSENSE_CLIENT_ID` 한 줄로 활성화 (자동 광고 + 결과 상단/하단 광고 자리) |
 | 🌏 다국어 구조 | UI 문구·운세 데이터가 `data/lang-ko.js` 언어팩으로 분리 (일본어·영어 확장 대비) |
+| 🔮 대운철학관 연결 카드 | 결과 화면 아래(공유 버튼·하단 광고 자리 사이) 연결 카드. 문구는 `data/lang-ko.js`의 `daewoon`, 링크 주소는 `config.js`의 `DAEWOON_URL`에서 관리 (새 창 열림, `rel="noopener"`) |
 
 ---
 
@@ -39,7 +40,7 @@ nyang-bujok/
 ├── terms.html            이용약관
 ├── style.css             전체 디자인 (파스텔 크림·피치·살구·골드)
 ├── app.js                앱 로직 (폼·시드 운세·애니메이션·Canvas 카드·공유·광고)
-├── config.js             ⚙️ 설정 (LANG, ADSENSE_CLIENT_ID 등)
+├── config.js             ⚙️ 설정 (LANG, ADSENSE_CLIENT_ID, DAEWOON_URL 등)
 ├── data/
 │   ├── lang-ko.js        🇰🇷 한국어 언어팩 = UI 문구 + 운세/부적/12띠 데이터
 │   └── lunar.js          음력→양력 변환 표 (KARI 음양력 데이터, 1930~2049)
@@ -134,7 +135,7 @@ git push testrepo main:gh-pages
 UI 문구와 운세 데이터는 모두 언어팩(`data/lang-ko.js`)으로 분리되어 있어, **코드 수정 없이 언어팩만 추가**하면 됩니다.
 
 1. `data/lang-ko.js`를 복사해 `data/lang-ja.js` / `data/lang-en.js`로 저장하고 `window.NYANG_I18N.ja = { ... }` 처럼 번역만 채웁니다.
-   - `meta.htmlLang`(예: `"ja"`), `weekdays`, `ui.*`, `greetings`, `categories`(라벨), `grades`, `fortunes`, `details`, `zodiacs`, `zodiacToday`를 번역.
+   - `meta.htmlLang`(예: `"ja"`), `weekdays`, `daewoon`(대운철학관 연결 카드), `ui.*`, `greetings`, `categories`(라벨), `grades`, `fortunes`, `details`, `zodiacs`, `zodiacToday`를 번역.
    - 배열 길이는 언어마다 달라도 됩니다. (시드 인덱스는 `시드 % 배열 길이`)
    - `adsense`, 날짜 문구는 `ui.dateLong` 같은 패턴 문자열로 바꿀 수 있습니다. (예: 일본어 `"{y}年{m}月{d}日({wd})"`)
 2. `index.html`의 스크립트 목록에 언어팩을 추가합니다.
