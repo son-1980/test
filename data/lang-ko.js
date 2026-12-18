@@ -122,7 +122,7 @@ window.NYANG_I18N.ko = {
     saveError: "앗, 카드를 만들지 못했어요. 다시 한 번 눌러 줘!",
     shareError: "공유를 열지 못했어요. 링크 복사를 이용해 줘~",
     cardFooter: "재미로 보는 오늘의 부적 · {url}",
-    cardFooterUrl: "son-1980.github.io/nyang-bujok",
+    cardFooterUrl: "son-1980.github.io/test",
 
     /* 광고 */
     adLabel: "광고",

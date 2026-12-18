@@ -5,9 +5,10 @@
 작은 도사 모자와 두루마기를 입은 아기 고양이 **냥도사**가 오늘만의 운세·덕담·행운 아이템을 담은 **행운 부적 카드**를 만들어 주는 무료 웹앱입니다.
 어려운 사주·명리 용어 없이 어른도 아이도 가볍게 즐길 수 있고, 모바일(카카오톡·인스타그램 인앱 브라우저 포함)에 최적화되어 있습니다.
 
-- **라이브 주소**: https://son-1980.github.io/nyang-bujok/
+- **라이브 주소**: https://son-1980.github.io/test/
 - **기술 스택**: 순수 정적 HTML / CSS / JavaScript (빌드 도구·외부 CDN 없음, 모든 폰트·이미지 자체 호스팅)
-- **호스팅**: GitHub Pages (`main` 브랜치 루트)
+- **호스팅**: GitHub Pages — `son-1980/test` 저장소의 `gh-pages` 브랜치 루트 (legacy 빌드). `test` 저장소의 `main` 브랜치는 건드리지 않습니다.
+- **작업 폴더 / 배포 방법**: 아래 “🛠 배포·업데이트 방법” 참고
 
 ---
 
@@ -72,9 +73,24 @@ python3 -m http.server 8000
 
 ---
 
+## 🛠 배포·업데이트 방법
+
+이 프로젝트는 로컬 작업 폴더(`work_nyang/nyang-bujok`)에서 git으로 관리하고, `son-1980/test` 저장소의 `gh-pages` 브랜치로 push해 배포합니다.
+
+```bash
+cd work_nyang/nyang-bujok
+git add -A && git commit -m "수정 내용"
+git push testrepo main:gh-pages
+# 1~2분 뒤 https://son-1980.github.io/test/ 에 반영 (gh api repos/son-1980/test/pages --jq .status 로 built 확인)
+```
+
+> 📌 왜 `test` 저장소인가요? 연결된 GitHub 권한(GitHub App)으로는 새 저장소 생성이 막혀 있어(403), 비어 있던 기존 `son-1980/test` 저장소의 `gh-pages` 브랜치에 배포했습니다. 나중에 전용 저장소(예: `nyang-bujok`)나 개인 도메인으로 옮기고 싶다면: 같은 커밋을 새 저장소 `main`으로 push → Pages 활성화 → 아래 “개인 도메인 연결 방법”의 주소 부분 교체. (공유 링크·부적 카드 하단 주소는 `config.js`의 `SITE_URL` 또는 현재 접속 주소를 자동 사용)
+
+---
+
 ## 📢 구글 애드센스 활성화 방법
 
-1. 애드센스에서 사이트(`son-1980.github.io/nyang-bujok`)가 **승인**되면, 애드센스 → **계정 → 설정 → 사이트 정보**에서 게시자 ID(`ca-pub-xxxxxxxxxxxxxxxx`)를 확인합니다.
+1. 애드센스에서 사이트(`son-1980.github.io/test/`, 도메인 단위로는 `son-1980.github.io`)가 **승인**되면, 애드센스 → **계정 → 설정 → 사이트 정보**에서 게시자 ID(`ca-pub-xxxxxxxxxxxxxxxx`)를 확인합니다.
 2. `config.js`를 열고 아래 한 줄만 채우면 광고가 켜집니다.
 
    ```js
@@ -90,9 +106,10 @@ python3 -m http.server 8000
    ```
 
    - 광고 자리는 결과 화면 상단 1개, 하단 1개로 제한하고, 광고가 설정되기 전에는 `hidden` 상태라 레이아웃도 차지하지 않습니다.
-3. `ads.txt`의 주석 처리된 줄을 본인 게시자 ID로 바꿔 활성화합니다.
+3. `ads.txt`의 주석 처리된 줄을 본인 게시자 ID로 바꿔 주세요.
    `google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0`
-4. 변경 후 커밋·푸시하면 1~2분 안에 GitHub Pages에 반영됩니다.
+   - ⚠️ 애드센스는 보통 도메인 루트(`https://son-1980.github.io/ads.txt`)에서 ads.txt를 찾습니다. 지금은 루트에 해당하는 저장소가 없어 `/test/ads.txt`만 제공되므로, 애드센스에 “ads.txt 누락” 경고가 보일 수 있지만 **광고 게재에는 치명적이지 않습니다.** 경고까지 없애려면 개인 도메인을 연결하거나 `son-1980.github.io` 루트 저장소에 ads.txt를 두면 됩니다.
+4. 변경 후 커밋·푸시(`git push testrepo main:gh-pages`)하면 1~2분 안에 GitHub Pages에 반영됩니다.
 
 > 🔎 광고 자리 미리 보기: 페이지 주소 뒤에 `?adpreview=1`을 붙이면(예: `index.html?adpreview=1`) 애드센스 스크립트 없이 광고 자리 배치를 확인할 수 있습니다.
 
@@ -106,7 +123,7 @@ python3 -m http.server 8000
    - `www` 서브도메인: `CNAME` → `son-1980.github.io`
 2. GitHub 저장소 → **Settings → Pages → Custom domain**에 도메인을 입력하고 **Save**.
 3. DNS 전파 후 **Enforce HTTPS**를 체크합니다. (인증서 자동 발급에 몇 분~몇 시간 소요)
-4. GitHub Pages가 루트 도메인으로 옮겨가면 `index.html`의 `canonical`, `og:url`, `og:image`, `sitemap.xml`, `robots.txt`의 `https://son-1980.github.io/nyang-bujok/` 주소를 새 도메인으로 바꿔 주세요. (`config.js`의 `SITE_URL`에 새 주소를 적으면 공유 링크와 부적 카드 하단 주소에 바로 반영돼요. 비워 두면 지금 접속한 주소를 자동으로 사용합니다.)
+4. GitHub Pages가 루트 도메인으로 옮겨가면 `index.html`·서브페이지·`sitemap.xml`·`robots.txt`의 `https://son-1980.github.io/test/` 주소를 새 도메인으로 바꿔 주세요. (`config.js`의 `SITE_URL`에 새 주소를 적으면 공유 링크와 부적 카드 하단 주소에 바로 반영돼요. 비워 두면 지금 접속한 주소를 자동으로 사용합니다.)
 5. 애드센스에도 새 도메인을 추가하면 도메인 전용 광고 수익이 더 유리합니다.
 6. 참고: `CNAME` 파일은 GitHub Pages 설정에서 커스텀 도메인을 저장할 때 자동으로 만들어집니다.
 
