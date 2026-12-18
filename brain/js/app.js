@@ -322,6 +322,9 @@
     card.appendChild(actions);
     wrap.appendChild(card);
 
+    /* 설치 카드 (홈 화면에서 바로 보이도록 루틴 카드 아래에 배치) */
+    wrap.appendChild(renderInstallCard());
+
     /* 골라서 바로 하기 */
     wrap.appendChild(U.el("h2", { class: "sec-title", style: { marginTop: "20px" }, text: L.home.pickTitle }));
     wrap.appendChild(U.el("p", { class: "sec-sub", text: L.home.pickSub }));
@@ -351,9 +354,6 @@
     wrap.appendChild(U.adSlot("top"));
 
     wrap.appendChild(calendarCard());
-
-    /* 설치 카드 */
-    wrap.appendChild(renderInstallCard());
 
     wrap.appendChild(renderFooter());
     app.view.appendChild(wrap);
