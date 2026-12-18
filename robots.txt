@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://son-1980.github.io/nyang-bujok/sitemap.xml
