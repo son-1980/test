@@ -20,5 +20,7 @@ window.NYANG_CONFIG = {
   ADSENSE_SLOT_TOP: "",            // (선택) 결과 화면 위 광고 단위 슬롯 ID (숫자)
   ADSENSE_SLOT_BOTTOM: "",         // (선택) 결과 화면 아래 광고 단위 슬롯 ID (숫자)
 
-  SITE_URL: "https://son-1980.github.io/nyang-bujok/"
+  // 공유 링크·카드 하단 주소에 쓰입니다. 비워 두면 지금 접속한 주소를 자동으로 사용해요.
+  // (개인 도메인을 연결한 뒤에는 "https://내도메인.com/" 처럼 적어 주면 더 깔끔합니다.)
+  SITE_URL: ""
 };

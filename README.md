@@ -106,7 +106,7 @@ python3 -m http.server 8000
    - `www` 서브도메인: `CNAME` → `son-1980.github.io`
 2. GitHub 저장소 → **Settings → Pages → Custom domain**에 도메인을 입력하고 **Save**.
 3. DNS 전파 후 **Enforce HTTPS**를 체크합니다. (인증서 자동 발급에 몇 분~몇 시간 소요)
-4. GitHub Pages가 루트 도메인으로 옮겨가면 `index.html`의 `canonical`, `og:url`, `og:image`, `sitemap.xml`, `robots.txt`의 `https://son-1980.github.io/nyang-bujok/` 주소를 새 도메인으로 바꿔 주세요. (`config.js`의 `SITE_URL`, `data/lang-ko.js`의 `ui.cardFooterUrl`도 함께!)
+4. GitHub Pages가 루트 도메인으로 옮겨가면 `index.html`의 `canonical`, `og:url`, `og:image`, `sitemap.xml`, `robots.txt`의 `https://son-1980.github.io/nyang-bujok/` 주소를 새 도메인으로 바꿔 주세요. (`config.js`의 `SITE_URL`에 새 주소를 적으면 공유 링크와 부적 카드 하단 주소에 바로 반영돼요. 비워 두면 지금 접속한 주소를 자동으로 사용합니다.)
 5. 애드센스에도 새 도메인을 추가하면 도메인 전용 광고 수익이 더 유리합니다.
 6. 참고: `CNAME` 파일은 GitHub Pages 설정에서 커스텀 도메인을 저장할 때 자동으로 만들어집니다.
 

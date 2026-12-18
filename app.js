@@ -637,8 +637,16 @@
   }
 
   function shareUrl() {
-    var u = String(CFG.SITE_URL || (location.origin + location.pathname)).trim();
-    return u;
+    var cfgUrl = String(CFG.SITE_URL || "").trim();
+    if (cfgUrl) return cfgUrl;
+    var path = String(location.pathname || "/").replace(/index\.html?$/i, "");
+    return location.origin + path;
+  }
+  /* 카드 하단에 예쁘게 보여 줄 주소 (프로토콜·끝 슬래시 제거) */
+  function displayUrl() {
+    var cfgUrl = String(CFG.SITE_URL || "").trim();
+    if (!cfgUrl && location.protocol === "file:" && T.ui.cardFooterUrl) return T.ui.cardFooterUrl;
+    return shareUrl().replace(/^https?:\/\//i, "").replace(/\/+$/, "") + "/";
   }
 
   function legacyCopy(text) {
@@ -780,7 +788,7 @@
     var dLong = dateLong(f.date);
     var heading = f.name ? fmt(T.ui.nameOf, { name: f.name }) : T.ui.guestName;
     var birthText = (f.birthMode === "zodiac") ? f.birthLabel : (f.birthLabel + (z ? " · " + z.name : ""));
-    var footerText = fmt(T.ui.cardFooter, { url: T.ui.cardFooterUrl });
+    var footerText = fmt(T.ui.cardFooter, { url: displayUrl() });
 
     var img = await loadImage(f.cat.image);
     await ensureFonts([T.ui.cardTag, f.main, f.money, f.people, f.caution, f.color.name, f.food.name,
